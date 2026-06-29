@@ -17,7 +17,14 @@ function show(content) {
 // Goal: turn fetch(...) into an actual post object on the screen.
 // ---------------------------------------------------------------------------
 function getPostWithThen() {
-  // TODO: call fetch, turn the Response into JSON, then show the post
+  show("Loading…");
+
+  const promise = fetch(`${API}/posts/1`);
+  console.log("fetch gave us:", promise); // a Promise — still pending!
+
+  promise
+    .then((response) => response.json()) // .json() ALSO returns a promise
+    .then((post) => show(post)); // now we finally have the data
 }
 
 // ---------------------------------------------------------------------------
