@@ -1,0 +1,65 @@
+// Post Explorer — fetch, Promises, async/await
+// API: https://jsonplaceholder.typicode.com  (no key needed)
+//
+// Keep the DevTools console open the whole session.
+
+const API = "https://jsonplaceholder.typicode.com";
+const output = document.getElementById("output");
+
+// Tiny helper: put text (or an object) into the output box.
+function show(content) {
+  output.textContent =
+    typeof content === "string" ? content : JSON.stringify(content, null, 2);
+}
+
+// ---------------------------------------------------------------------------
+// SEGMENT 1 — fetch returns a Promise. Get ONE post using a .then() chain.
+// Goal: turn fetch(...) into an actual post object on the screen.
+// ---------------------------------------------------------------------------
+function getPostWithThen() {
+  // TODO: call fetch, turn the Response into JSON, then show the post
+}
+
+// ---------------------------------------------------------------------------
+// SEGMENT 2 — What IS a Promise? Watch one go from pending to fulfilled.
+// Goal: build a Promise by hand and see how its value flows through .then().
+// ---------------------------------------------------------------------------
+function promiseDemo() {
+  // TODO: create a Promise that resolves after a short wait; observe its states
+}
+
+// ---------------------------------------------------------------------------
+// SEGMENT 3 — Same job as Segment 1, rewritten with async/await.
+// Goal: see that async/await is the SAME promises, written differently.
+// ---------------------------------------------------------------------------
+async function getPostWithAsync() {
+  // TODO: await the fetch, await the .json(), then show the post
+}
+
+// ---------------------------------------------------------------------------
+// SEGMENT 4 — Things go wrong. Handle a missing post and network errors.
+// Goal: check response.ok and wrap the awaits in try/catch.
+// ---------------------------------------------------------------------------
+async function getPostSafe(id) {
+  // TODO: fetch the post, guard against non-OK responses, catch errors
+}
+
+// ---------------------------------------------------------------------------
+// SEGMENT 5 — Many posts: one after another vs all at once.
+// Goal: feel the difference between awaiting in a loop and Promise.all.
+// ---------------------------------------------------------------------------
+async function getPostsSequential(ids) {
+  // TODO: await each post in turn (slow)
+}
+
+async function getPostsParallel(ids) {
+  // TODO: start all the fetches, then await them together with Promise.all (fast)
+}
+
+// --- Wiring: connect the buttons to the functions above ---
+document.getElementById("btn-then").addEventListener("click", getPostWithThen);
+document.getElementById("btn-promise").addEventListener("click", promiseDemo);
+document.getElementById("btn-async").addEventListener("click", getPostWithAsync);
+document.getElementById("btn-safe").addEventListener("click", () => getPostSafe(999));
+document.getElementById("btn-sequential").addEventListener("click", () => getPostsSequential([1, 2, 3, 4, 5]));
+document.getElementById("btn-parallel").addEventListener("click", () => getPostsParallel([1, 2, 3, 4, 5]));

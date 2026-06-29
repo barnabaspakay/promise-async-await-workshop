@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Post Explorer — Promises &amp; async/await</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      button {
+        margin: 0.25rem 0.25rem 0.25rem 0;
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+      }
+      #output {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        min-height: 3rem;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Post Explorer</h1>
+
+    <!-- Segment 1: fetch one post with a .then() chain -->
+    <button id="btn-then">Get Post (.then)</button>
+
+    <!-- Segment 2: watch a Promise go from pending to fulfilled -->
+    <button id="btn-promise">Promise Demo</button>
+
+    <!-- Segment 3: the same fetch, rewritten with async/await -->
+    <button id="btn-async">Get Post (async/await)</button>
+
+    <!-- Segment 4: handle errors (missing post, non-OK response) -->
+    <button id="btn-safe">Get Post #999 (safe)</button>
+
+    <!-- Segment 5: many posts — one after another vs all at once -->
+    <button id="btn-sequential">5 Posts (sequential)</button>
+    <button id="btn-parallel">5 Posts (parallel)</button>
+
+    <div id="output">Click a button…</div>
+
+    <!-- Open the DevTools console — a lot of the learning happens there. -->
+    <script src="app.js"></script>
+  </body>
+</html>
