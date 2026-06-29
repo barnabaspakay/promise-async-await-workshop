@@ -69,7 +69,22 @@ async function getPostWithAsync() {
 // Goal: check response.ok and wrap the awaits in try/catch.
 // ---------------------------------------------------------------------------
 async function getPostSafe(id) {
-  // TODO: fetch the post, guard against non-OK responses, catch errors
+  show(`Loading post #${id}…`);
+
+  try {
+    const response = await fetch(`${API}/posts/${id}`);
+
+    // A 404 does NOT throw — fetch only rejects on a network failure.
+    // So we have to check the status ourselves.
+    if (!response.ok) {
+      throw new Error(`Post #${id} not found (status ${response.status})`);
+    }
+
+    const post = await response.json();
+    show(post);
+  } catch (error) {
+    show(`Something went wrong: ${error.message}`);
+  }
 }
 
 // ---------------------------------------------------------------------------
