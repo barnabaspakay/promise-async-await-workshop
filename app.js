@@ -32,7 +32,24 @@ function getPostWithThen() {
 // Goal: build a Promise by hand and see how its value flows through .then().
 // ---------------------------------------------------------------------------
 function promiseDemo() {
-  // TODO: create a Promise that resolves after a short wait; observe its states
+  show("Watch the console for one second…");
+
+  // A promise is an object representing a value that isn't ready YET.
+  const wait = new Promise((resolve) => {
+    setTimeout(() => resolve(10), 1000); // becomes "fulfilled" with the value 10
+  });
+
+  console.log("right now:", wait); // pending — the value hasn't arrived
+
+  wait
+    .then((value) => {
+      console.log("fulfilled with:", value); // 10
+      return value * 2; // whatever we RETURN becomes the next .then's value
+    })
+    .then((doubled) => {
+      console.log("next .then received:", doubled); // 20
+      show(`Started pending → resolved to 10 → chained to ${doubled}.`);
+    });
 }
 
 // ---------------------------------------------------------------------------
