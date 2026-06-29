@@ -57,7 +57,11 @@ function promiseDemo() {
 // Goal: see that async/await is the SAME promises, written differently.
 // ---------------------------------------------------------------------------
 async function getPostWithAsync() {
-  // TODO: await the fetch, await the .json(), then show the post
+  show("Loading…");
+
+  const response = await fetch(`${API}/posts/1`); // await unwraps the promise
+  const post = await response.json(); // and again here
+  show(post);
 }
 
 // ---------------------------------------------------------------------------
