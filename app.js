@@ -17,14 +17,7 @@ function show(content) {
 // Goal: turn fetch(...) into an actual post object on the screen.
 // ---------------------------------------------------------------------------
 function getPostWithThen() {
-  show("Loading…");
-
-  const promise = fetch(`${API}/posts/1`);
-  console.log("fetch gave us:", promise); // a Promise — still pending!
-
-  promise
-    .then((response) => response.json()) // .json() ALSO returns a promise
-    .then((post) => show(post)); // now we finally have the data
+  // TODO: call fetch, turn the Response into JSON, then show the post
 }
 
 // ---------------------------------------------------------------------------
@@ -32,24 +25,7 @@ function getPostWithThen() {
 // Goal: build a Promise by hand and see how its value flows through .then().
 // ---------------------------------------------------------------------------
 function promiseDemo() {
-  show("Watch the console for one second…");
-
-  // A promise is an object representing a value that isn't ready YET.
-  const wait = new Promise((resolve) => {
-    setTimeout(() => resolve(10), 1000); // becomes "fulfilled" with the value 10
-  });
-
-  console.log("right now:", wait); // pending — the value hasn't arrived
-
-  wait
-    .then((value) => {
-      console.log("fulfilled with:", value); // 10
-      return value * 2; // whatever we RETURN becomes the next .then's value
-    })
-    .then((doubled) => {
-      console.log("next .then received:", doubled); // 20
-      show(`Started pending → resolved to 10 → chained to ${doubled}.`);
-    });
+  // TODO: create a Promise that resolves after a short wait; observe its states
 }
 
 // ---------------------------------------------------------------------------
@@ -57,11 +33,7 @@ function promiseDemo() {
 // Goal: see that async/await is the SAME promises, written differently.
 // ---------------------------------------------------------------------------
 async function getPostWithAsync() {
-  show("Loading…");
-
-  const response = await fetch(`${API}/posts/1`); // await unwraps the promise
-  const post = await response.json(); // and again here
-  show(post);
+  // TODO: await the fetch, await the .json(), then show the post
 }
 
 // ---------------------------------------------------------------------------
@@ -69,22 +41,7 @@ async function getPostWithAsync() {
 // Goal: check response.ok and wrap the awaits in try/catch.
 // ---------------------------------------------------------------------------
 async function getPostSafe(id) {
-  show(`Loading post #${id}…`);
-
-  try {
-    const response = await fetch(`${API}/posts/${id}`);
-
-    // A 404 does NOT throw — fetch only rejects on a network failure.
-    // So we have to check the status ourselves.
-    if (!response.ok) {
-      throw new Error(`Post #${id} not found (status ${response.status})`);
-    }
-
-    const post = await response.json();
-    show(post);
-  } catch (error) {
-    show(`Something went wrong: ${error.message}`);
-  }
+  // TODO: fetch the post, guard against non-OK responses, catch errors
 }
 
 // ---------------------------------------------------------------------------
@@ -92,34 +49,11 @@ async function getPostSafe(id) {
 // Goal: feel the difference between awaiting in a loop and Promise.all.
 // ---------------------------------------------------------------------------
 async function getPostsSequential(ids) {
-  show("Fetching one by one…");
-  console.time("sequential");
-
-  const posts = [];
-  for (const id of ids) {
-    const response = await fetch(`${API}/posts/${id}`); // each await blocks the next
-    const post = await response.json();
-    posts.push(post);
-  }
-
-  console.timeEnd("sequential");
-  show(posts.map((p) => `#${p.id}  ${p.title}`).join("\n"));
+  // TODO: await each post in turn (slow)
 }
 
 async function getPostsParallel(ids) {
-  show("Fetching all at once…");
-  console.time("parallel");
-
-  // Start every request first — notice we do NOT await inside the map.
-  const promises = ids.map((id) =>
-    fetch(`${API}/posts/${id}`).then((response) => response.json())
-  );
-
-  // Now wait for all of them together.
-  const posts = await Promise.all(promises);
-
-  console.timeEnd("parallel");
-  show(posts.map((p) => `#${p.id}  ${p.title}`).join("\n"));
+  // TODO: start all the fetches, then await them together with Promise.all (fast)
 }
 
 // --- Wiring: connect the buttons to the functions above ---
